@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Paper Lab</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Cloudflare Pages + Functions + D1 demo</p>
+          <h1>Paper Lab</h1>
+          <p class="subtitle">检索论文、保存到数据库，并用后端安全调用 AI 总结。</p>
+        </div>
+        <div class="status" id="status">Ready</div>
+      </section>
+
+      <section class="search-panel">
+        <label for="query">论文关键词</label>
+        <div class="search-row">
+          <input id="query" value="crystal plasticity" placeholder="例如 crystal plasticity / titanium alloy" />
+          <button id="searchBtn">搜索</button>
+        </div>
+      </section>
+
+      <section class="layout">
+        <div>
+          <div class="section-head">
+            <h2>搜索结果</h2>
+            <span id="resultCount">0 篇</span>
+          </div>
+          <div class="list" id="results"></div>
+        </div>
+
+        <aside>
+          <div class="section-head">
+            <h2>已收藏</h2>
+            <button class="secondary" id="refreshBtn">刷新</button>
+          </div>
+          <div class="saved" id="saved"></div>
+        </aside>
+      </section>
+    </main>
+
+    <template id="paperTemplate">
+      <article class="paper">
+        <div class="paper-main">
+          <h3></h3>
+          <p class="meta"></p>
+          <p class="abstract"></p>
+          <a class="link" target="_blank" rel="noreferrer">打开来源</a>
+        </div>
+        <div class="actions">
+          <button class="save">收藏</button>
+          <button class="summarize secondary">AI 总结</button>
+        </div>
+        <pre class="summary" hidden></pre>
+      </article>
+    </template>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>

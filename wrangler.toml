@@ -1,0 +1,11 @@
+name = "paper-cloudflare-demo"
+compatibility_date = "2026-05-27"
+pages_build_output_dir = "public"
+
+# After creating D1, replace database_id with your real value:
+# npx wrangler d1 create paper-demo-db
+#
+# [[d1_databases]]
+# binding = "DB"
+# database_name = "paper-demo-db"
+# database_id = "replace-with-your-database-id"
